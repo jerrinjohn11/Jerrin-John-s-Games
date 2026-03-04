@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JERRIN JOHN'S GAMES — Creativity, Adventure, Community</title>
+  <meta name="description" content="JERRIN JOHN'S GAMES — indie Roblox studio crafting creative, community-driven adventures. Play our games, read dev logs, and join the community." />
+  <meta name="theme-color" content="#0b0f1a" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Montserrat:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <meta name="robots" content="index,follow" />
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"JERRIN JOHN'S GAMES",
+    "url":"https://example.com",
+    "description":"Indie Roblox game studio focused on creativity, adventure, and community-driven experiences.",
+    "sameAs":["https://www.youtube.com/","https://discord.gg/","https://www.roblox.com/"]
+  }
+  </script>
+
+  <style>
+    :root{
+      --bg:#07080b;
+      --panel:#0f1720;
+      --muted:#9aa6b2;
+      --accent-cyan:#00f0ff;
+      --accent-pink:#ff3ecb;
+      --accent-neon:linear-gradient(90deg,var(--accent-cyan),var(--accent-pink));
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:14px;
+      --shadow: 0 6px 30px rgba(0,0,0,0.6);
+      --speed: 280ms;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: dark;
+    }
+
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body,#app{height:100%}
+    body{
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(0,240,255,0.03), transparent),
+                  radial-gradient(900px 400px at 90% 90%, rgba(255,62,203,0.03), transparent),
+                  var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px;
+    }
+
+    /* Layout */
+    .container{max-width:1200px;margin:0 auto}
+    header.site-header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow:var(--shadow);backdrop-filter: blur(6px);
+    }
+    .brand{
+      display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:var(--glass);
+      display:grid;place-items:center;font-family:"Orbitron",sans-serif;font-weight:700;
+      color:var(--accent-cyan);font-size:18px;border:1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 6px 18px rgba(0,240,255,0.04), inset 0 -6px 18px rgba(0,0,0,0.4);
+    }
+    .brand h1{font-family:"Orbitron",sans-serif;font-size:16px;letter-spacing:0.6px}
+    nav.main-nav{display:flex;gap:12px;align-items:center}
+    nav.main-nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;transition:all var(--speed)}
+    nav.main-nav a:hover{color:#fff;background:linear-gradient(90deg, rgba(0,240,255,0.06), rgba(255,62,203,0.06));transform:translateY(-2px)}
+    .cta{display:inline-flex;gap:10px;align-items:center}
+    .btn{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:12px;color:#fff;font-weight:600;
+      transition:all var(--speed);cursor:pointer;
+    }
+    .btn.primary{
+      background:var(--accent-neon);background-size:200% 100%;border:0;color:#07101a;
+      box-shadow:0 8px 30px rgba(0,240,255,0.06);
+    }
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+    .toggle-dark{display:flex;align-items:center;gap:8px;color:var(--muted)}
+
+    /* Hero */
+    .hero{
+      margin-top:28px;padding:36px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;box-shadow:var(--shadow);
+    }
+    .hero-left h2{font-family:"Orbitron",sans-serif;font-size:28px;line-height:1.05;color:transparent;
+      background:var(--accent-neon);-webkit-background-clip:text;background-clip:text}
+    .hero-left p{margin-top:12px;color:var(--muted);font-size:15px}
+    .hero-actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+    .hero-card{
+      border-radius:12px;padding:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.03);display:flex;gap:12px;align-items:center;
+      transition:transform var(--speed), box-shadow var(--speed);
+    }
+    .hero-card:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(0,0,0,0.6)}
+    .hero-right{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#07101a, #0b1220)}
+    .hero-art{width:100%;height:100%;min-height:260px;display:block;object-fit:cover;filter:contrast(1.05) saturate(1.05)}
+    .neon-glow{
+      position:absolute;inset:auto 12px 12px 12px;padding:12px;border-radius:12px;background:linear-gradient(90deg, rgba(0,240,255,0.04), rgba(255,62,203,0.04));
+      border:1px solid rgba(255,255,255,0.02);backdrop-filter: blur(6px)
+    }
+
+    /* Sections */
+    section{margin-top:28px}
+    .grid{display:grid;gap:18px}
+    .games-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{
+      background:var(--panel);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+      transition:transform var(--speed), box-shadow var(--speed);overflow:hidden;
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+    .thumb{width:100%;height:140px;border-radius:10px;object-fit:cover;display:block}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .meta .title{font-weight:700}
+    .meta .tags{color:var(--muted);font-size:13px}
+
+    /* Blog */
+    .blog-list{display:grid;grid-template-columns:1fr;gap:12px}
+    .post{display:flex;gap:12px;align-items:flex-start}
+    .post .post-thumb{width:160px;height:96px;border-radius:8px;object-fit:cover}
+    .post .post-body h4{margin-bottom:6px}
+    .categories{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted);font-size:13px;border:1px solid rgba(255,255,255,0.02)}
+
+    /* Community */
+    .socials{display:flex;gap:12px;flex-wrap:wrap}
+    .socials a{display:inline-flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));text-decoration:none;color:inherit;border:1px solid rgba(255,255,255,0.03)}
+    .fan-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+    .fan-gallery img{width:100%;height:100px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Contact */
+    form.contact{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+    form.contact .full{grid-column:1/-1}
+    input,textarea,select{
+      background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:12px;border-radius:10px;color:inherit;
+      outline:none;transition:box-shadow var(--speed), transform var(--speed)
+    }
+    input:focus,textarea:focus{box-shadow:0 8px 30px rgba(0,240,255,0.04);transform:translateY(-2px)}
+    textarea{min-height:120px;resize:vertical}
+
+    footer.site-footer{margin-top:28px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding:20px}
+      .hero-right{order:-1}
+      header.site-header{flex-direction:column;align-items:flex-start;gap:12px}
+      nav.main-nav{flex-wrap:wrap}
+      form.contact{grid-template-columns:1fr}
+    }
+
+    /* Neon animated accents */
+    .glitch-title{
+      position:relative;display:inline-block;
+    }
+    .glitch-title::after{
+      content:attr(data-text);position:absolute;left:2px;top:2px;color:var(--accent-pink);mix-blend-mode:screen;filter:blur(6px);opacity:0.6;
+      transform:translateZ(0);pointer-events:none
+    }
+
+    /* Dark mode toggle (prefers) */
+    .dark-mode body{--bg:#05060a;--panel:#0b0f16}
+  </style>
+</head>
+<body id="app">
+  <div class="container">
+    <header class="site-header" role="banner" aria-label="Main header">
+      <a class="brand" href="#home" aria-label="JERRIN JOHN'S GAMES home">
+        <div class="logo" aria-hidden="true">JJG</div>
+        <div>
+          <h1>JERRIN JOHN'S GAMES</h1>
+          <div style="font-size:12px;color:var(--muted)">Creativity • Adventure • Community</div>
+        </div>
+      </a>
+
+      <nav class="main-nav" role="navigation" aria-label="Primary">
+        <a href="#games">Games</a>
+        <a href="#about">About</a>
+        <a href="#blog">Dev Blog</a>
+        <a href="#community">Community</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="cta" aria-hidden="false">
+        <button class="btn ghost" id="playBtn"><i class="fa-solid fa-play"></i> Play Our Games</button>
+        <button class="btn primary" id="joinBtn"><i class="fa-brands fa-discord"></i> Join the Community</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section id="home" class="hero" aria-labelledby="hero-heading">
+        <div class="hero-left">
+          <h2 id="hero-heading" class="glitch-title" data-text="Welcome to JERRIN JOHN'S GAMES — the home of creativity, adventure, and next-level Roblox experiences.">
+            Welcome to JERRIN JOHN'S GAMES — the home of creativity, adventure, and next-level Roblox experiences.
+          </h2>
+          <p>Bold, futuristic Roblox-inspired worlds built by a passionate indie studio. Explore action, role-play, simulators, and story-driven adventures crafted with community at the center.</p>
+
+          <div class="hero-actions" role="group" aria-label="Primary actions">
+            <button class="btn primary" onclick="scrollToSection('games')"><i class="fa-solid fa-gamepad"></i> Play Our Games</button>
+            <button class="btn" onclick="scrollToSection('blog')"><i class="fa-solid fa-pen-nib"></i> Dev Blog</button>
+            <button class="btn" onclick="scrollToSection('community')"><i class="fa-brands fa-discord"></i> Join the Community</button>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+            <div class="hero-card" style="min-width:220px">
+              <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(90deg,#001f24,#1b0030);display:grid;place-items:center;font-weight:700;color:var(--accent-cyan)">NEW</div>
+              <div>
+                <div style="font-weight:700">Neon Outpost — Update 1.4</div>
+                <div style="color:var(--muted);font-size:13px">New map, seasonal event, and quality-of-life fixes.</div>
+              </div>
+            </div>
+
+            <div class="hero-card" style="min-width:220px">
+              <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(90deg,#2a0030,#001b2a);display:grid;place-items:center;font-weight:700;color:var(--accent-pink)">DEV</div>
+              <div>
+                <div style="font-weight:700">Weekly Dev Log</div>
+                <div style="color:var(--muted);font-size:13px">Sneak peek at our upcoming systems and tools for creators.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-hidden="false">
+          <img class="hero-art" src="iturn0image16" alt="Futuristic neon Roblox cityscape representing JERRIN JOHN'S GAMES" loading="lazy" />
+          <div class="neon-glow">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:700">Featured</div>
+                <div style="color:var(--muted);font-size:13px">Neon Outpost — Live Now</div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <a class="btn" href="#games" onclick="scrollToSection('games')">Play</a>
+                <a class="btn ghost" href="#blog" onclick="scrollToSection('blog')">Read</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAMES / PROJECTS -->
+      <section id="games" aria-labelledby="games-heading">
+        <h3 id="games-heading" style="margin-top:18px;font-family:Orbitron, sans-serif">Games & Projects</h3>
+        <p style="color:var(--muted);margin-top:8px">Current releases, community favorites, and what's coming next.</p>
+
+        <div class="grid games-grid" style="margin-top:12px">
+          <!-- Game 1 -->
+          <article class="card" aria-labelledby="g1-title">
+            <img class="thumb" src="iturn0image62" alt="Neon Outpost game thumbnail" loading="lazy" />
+            <div class="meta">
+              <div>
+                <div id="g1-title" class="title">Neon Outpost</div>
+                <div class="tags">Adventure • PvE • Events</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <a class="btn primary" href="#" aria-label="Play Neon Outpost">Play</a>
+                <a class="btn" href="#blog" onclick="scrollToSection('blog')">Patch Notes</a>
+              </div>
+            </div>
+            <p style="color:var(--muted);margin-top:10px">Explore a neon-drenched city, team up for raids, and customize your outpost. Frequent seasonal events and community challenges.</p>
+          </article>
+
+          <!-- Game 2 -->
+          <article class="card" aria-labelledby="g2-title">
+            <img class="thumb" src="iturn0image1" alt="Adventure Isles game thumbnail" loading="lazy" />
+            <div class="meta">
+              <div>
+                <div id="g2-title" class="title">Adventure Isles</div>
+                <div class="tags">Role-play • Story • Exploration</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <a class="btn primary" href="#" aria-label="Play Adventure Isles">Play</a>
+                <a class="btn" href="#about" onclick="scrollToSection('about')">About</a>
+              </div>
+            </div>
+            <p style="color:var(--muted);margin-top:10px">A story-driven world with player housing, quests, and emergent role-play systems designed for long-term community storytelling.</p>
+          </article>
+
+          <!-- Game 3 -->
+          <article class="card" aria-labelledby="g3-title">
+            <img class="thumb" src="iturn0image121" alt="Prototype thumbnail" loading="lazy" />
+            <div class="meta">
+              <div>
+                <div id="g3-title" class="title">Prototype: Skyforge</div>
+                <div class="tags">Simulator • Building</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <a class="btn primary" href="#" aria-label="Play Skyforge">Play</a>
+                <a class="btn" href="#games" onclick="scrollToSection('games')">More</a>
+              </div>
+            </div>
+            <p style="color:var(--muted);margin-top:10px">Early access prototype focused on player-built islands and cooperative crafting systems. Feedback welcomed.</p>
+          </article>
+
+          <!-- Coming Soon -->
+          <article class="card" aria-labelledby="coming-title">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:84px;height:84px;border-radius:12px;background:linear-gradient(90deg,#001f24,#1b0030);display:grid;place-items:center;font-weight:700;color:var(--accent-pink)">Soon</div>
+              <div>
+                <div id="coming-title" class="title">Coming Soon</div>
+                <div class="tags">Mystery Title • New Mechanics</div>
+                <p style="color:var(--muted);margin-top:8px">A new project blending exploration and emergent narrative — teaser drops on the Dev Blog.</p>
+              </div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <a class="btn" href="#blog" onclick="scrollToSection('blog')">Teasers</a>
+              <a class="btn primary" href="#" aria-label="Join waitlist">Join Waitlist</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" aria-labelledby="about-heading">
+        <h3 id="about-heading" style="margin-top:18px;font-family:Orbitron, sans-serif">About</h3>
+        <p style="color:var(--muted);margin-top:8px">We’re a passionate indie game studio dedicated to building unique, exciting, and community-driven Roblox games. Whether you love action, role-play, simulators, or story-based adventures, our mission is to create worlds that players never want to leave.</p>
+
+        <div class="grid" style="grid-template-columns:1fr 320px;gap:18px;margin-top:12px">
+          <div class="card">
+            <h4 style="font-family:Orbitron, sans-serif">Our Vision</h4>
+            <p style="color:var(--muted)">Create joyful, replayable experiences that empower players to shape stories, build communities, and express creativity. We prioritize accessibility, performance, and player-driven content.</p>
+
+            <h4 style="margin-top:12px;font-family:Orbitron, sans-serif">Development Philosophy</h4>
+            <ul style="color:var(--muted);margin-top:8px">
+              <li><strong>Community-first</strong> — players help shape features and events.</li>
+              <li><strong>Iterative design</strong> — frequent updates and transparent dev logs.</li>
+              <li><strong>Creator tools</strong> — systems that let players build and share.</li>
+            </ul>
+          </div>
+
+          <aside class="card" aria-labelledby="creator-heading">
+            <h4 id="creator-heading" style="font-family:Orbitron, sans-serif">About the Creator</h4>
+            <img src="iturn0image123" alt="Portrait of the creator" style="width:100%;height:160px;object-fit:cover;border-radius:10px;margin-top:8px" loading="lazy" />
+            <p style="color:var(--muted);margin-top:8px">JERRIN leads the studio with a focus on playful systems and community collaboration. The studio blends technical polish with imaginative worldbuilding to deliver memorable Roblox experiences.</p>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <a class="btn" href="#contact" onclick="scrollToSection('contact')">Contact</a>
+              <a class="btn ghost" href="#community" onclick="scrollToSection('community')">Community</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- DEV BLOG / NEWS -->
+      <section id="blog" aria-labelledby="blog-heading">
+        <h3 id="blog-heading" style="margin-top:18px;font-family:Orbitron, sans-serif">Dev Blog & News</h3>
+        <p style="color:var(--muted);margin-top:8px">On our blog, you’ll find behind-the-scenes updates, sneak peeks at upcoming projects, developer insights, tips for aspiring Roblox creators, and exclusive announcements about new releases.</p>
+
+        <div style="display:flex;gap:18px;margin-top:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:320px" class="card">
+            <div class="categories" style="margin-bottom:12px">
+              <span class="chip">Updates</span>
+              <span class="chip">Dev Logs</span>
+              <span class="chip">Tips</span>
+              <span class="chip">Announcements</span>
+            </div>
+
+            <div class="blog-list">
+              <article class="post card" aria-labelledby="post1">
+                <img class="post-thumb" src="iturn0image31" alt="Dev workspace" loading="lazy" />
+                <div class="post-body">
+                  <h4 id="post1">Dev Log #12 — Building Better Events</h4>
+                  <div style="color:var(--muted);font-size:13px">How we designed seasonal events that scale with player participation.</div>
+                </div>
+              </article>
+
+              <article class="post card" aria-labelledby="post2">
+                <img class="post-thumb" src="iturn0image99" alt="Neon stage" loading="lazy" />
+                <div class="post-body">
+                  <h4 id="post2">Tips: Optimizing Roblox UI for Performance</h4>
+                  <div style="color:var(--muted);font-size:13px">Practical tips for creators to keep UI responsive on low-end devices.</div>
+                </div>
+              </article>
+
+              <article class="post card" aria-labelledby="post3">
+                <img class="post-thumb" src="iturn0image37" alt="Workspace neon" loading="lazy" />
+                <div class="post-body">
+                  <h4 id="post3">Announcement: Creator Tools Beta</h4>
+                  <div style="color:var(--muted);font-size:13px">We're opening a limited beta for in-game building tools — sign up to test.</div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <aside style="width:320px" class="card">
+            <h4 style="font-family:Orbitron, sans-serif">Subscribe</h4>
+            <p style="color:var(--muted)">Get release notes and dev updates in your inbox.</p>
+            <form onsubmit="event.preventDefault();alert('Subscribed (demo)');" style="display:flex;gap:8px;margin-top:8px">
+              <input type="email" placeholder="you@example.com" aria-label="Email address" required style="flex:1" />
+              <button class="btn primary" type="submit">Subscribe</button>
+            </form>
+
+            <h4 style="margin-top:14px;font-family:Orbitron, sans-serif">Categories</h4>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+              <a class="chip" href="#blog">Updates</a>
+              <a class="chip" href="#blog">Dev Logs</a>
+              <a class="chip" href="#blog">Tips</a>
+              <a class="chip" href="#blog">Announcements</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- COMMUNITY -->
+      <section id="community" aria-labelledby="community-heading">
+        <h3 id="community-heading" style="margin-top:18px;font-family:Orbitron, sans-serif">Community</h3>
+        <p style="color:var(--muted);margin-top:8px">Join our Discord, watch dev streams, follow our Roblox profile, and share fan art. We spotlight creators and celebrate community achievements.</p>
+
+        <div style="display:flex;gap:18px;margin-top:12px;flex-wrap:wrap">
+          <div class="card" style="flex:1;min-width:320px">
+            <div class="socials" role="list">
+              <a href="#" role="listitem" aria-label="Join Discord"><i class="fa-brands fa-discord" style="color:var(--accent-cyan)"></i> Discord</a>
+              <a href="#" role="listitem" aria-label="YouTube channel"><i class="fa-brands fa-youtube" style="color:#ff3b30"></i> YouTube</a>
+              <a href="#" role="listitem" aria-label="Roblox profile"><i class="fa-brands fa-roblox" style="color:#ffffff"></i> Roblox</a>
+              <a href="#" role="listitem" aria-label="Twitter/X"><i class="fa-brands fa-x-twitter" style="color:#1da1f2"></i> X</a>
+            </div>
+
+            <div style="margin-top:12px">
+              <h4 style="font-family:Orbitron, sans-serif">Community Spotlight</h4>
+              <p style="color:var(--muted)">Each month we feature fan art, maps, and creator mods. Tag us with #JJGCreations to be featured.</p>
+            </div>
+          </div>
+
+          <div class="card" style="flex:1;min-width:320px">
+            <h4 style="font-family:Orbitron, sans-serif">Fan Art Gallery</h4>
+            <div class="fan-gallery" style="margin-top:10px">
+              <img src="iturn0image99" alt="Fan art 1" loading="lazy" />
+              <img src="iturn0image112" alt="Fan art 2" loading="lazy" />
+              <img src="iturn0image93" alt="Fan art 3" loading="lazy" />
+              <img src="iturn0image121" alt="Fan art 4" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" aria-labelledby="contact-heading">
+        <h3 id="contact-heading" style="margin-top:18px;font-family:Orbitron, sans-serif">Contact</h3>
+        <p style="color:var(--muted);margin-top:8px">Have a question, partnership idea, or fan submission? Send a message — we read every note.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px">
+          <form class="card contact" onsubmit="submitContact(event)" aria-label="Contact form">
+            <input name="name" placeholder="Your name" required />
+            <input name="email" type="email" placeholder="Email address" required />
+            <input name="subject" class="full" placeholder="Subject" />
+            <textarea name="message" class="full" placeholder="Your message" required></textarea>
+            <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
+              <button class="btn ghost" type="reset">Reset</button>
+              <button class="btn primary" type="submit">Send Message</button>
+            </div>
+          </form>
+
+          <aside class="card">
+            <h4 style="font-family:Orbitron, sans-serif">Other ways to reach us</h4>
+            <p style="color:var(--muted);margin-top:8px"><strong>Email</strong> — hello@jerrinjohnsgames.example</p>
+            <p style="color:var(--muted)"><strong>Roblox</strong> — <a href="#" style="color:var(--accent-cyan)">JerrinJohnsGames</a></p>
+            <p style="color:var(--muted)"><strong>Discord</strong> — <a href="#" style="color:var(--accent-pink)">discord.gg/jjg</a></p>
+
+            <h4 style="margin-top:12px;font-family:Orbitron, sans-serif">Press & Partnerships</h4>
+            <p style="color:var(--muted)">For press inquiries or partnership proposals, please use the contact form and include "Partnership" in the subject line.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div>
+        <div style="font-weight:700">JERRIN JOHN'S GAMES</div>
+        <div style="color:var(--muted);font-size:13px">© <span id="year"></span> JERRIN JOHN'S GAMES — Built for players and creators.</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="btn" id="toggleDark" aria-pressed="false"><i class="fa-solid fa-moon"></i> Dark Mode</button>
+        <a class="btn ghost" href="#privacy">Privacy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Basic SPA-like scroll behavior
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Buttons (demo)
+    document.getElementById('playBtn').addEventListener('click', ()=> scrollToSection('games'));
+    document.getElementById('joinBtn').addEventListener('click', ()=> scrollToSection('community'));
+
+    // Contact form handler (demo)
+    function submitContact(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = new FormData(form);
+      // Lightweight client-side validation
+      if(!data.get('name') || !data.get('email') || !data.get('message')){
+        alert('Please fill required fields.');
+        return;
+      }
+      // Simulate send
+      form.querySelector('button[type="submit"]').disabled = true;
+      setTimeout(()=>{
+        alert('Message sent — thank you! (demo)');
+        form.reset();
+        form.querySelector('button[type="submit"]').disabled = false;
+      }, 700);
+    }
+
+    // Dark mode toggle with persisted preference
+    const toggle = document.getElementById('toggleDark');
+    const root = document.documentElement;
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const saved = localStorage.getItem('jjg-dark');
+    let dark = saved ? JSON.parse(saved) : prefersDark;
+    setDark(dark);
+
+    toggle.addEventListener('click', ()=>{
+      dark = !dark;
+      setDark(dark);
+      localStorage.setItem('jjg-dark', JSON.stringify(dark));
+    });
+
+    function setDark(on){
+      document.body.classList.toggle('dark-mode', on);
+      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      toggle.innerHTML = on ? '<i class="fa-solid fa-sun"></i> Light Mode' : '<i class="fa-solid fa-moon"></i> Dark Mode';
+    }
+
+    // Accessibility: keyboard navigation for main actions
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'k' && (e.ctrlKey || e.metaKey)){
+        e.preventDefault();
+        document.getElementById('playBtn').focus();
+      }
+    });
+
+    // Performance: lazy-load images fallback (modern browsers handle loading=lazy)
+    // Smooth micro-interactions
+    document.querySelectorAll('.btn').forEach(b=>{
+      b.addEventListener('mouseenter', ()=> b.style.transform = 'translateY(-3px)');
+      b.addEventListener('mouseleave', ()=> b.style.transform = '');
+    });
+
+    // SEO: simple prefetch for key pages (demo)
+    const links = ['#games','#blog','#community'];
+    links.forEach(href=>{
+      const a = document.createElement('link');
+      a.rel = 'prefetch';
+      a.href = href;
+      document.head.appendChild(a);
+    });
+
+    // Small animation: subtle title flicker
+    const title = document.querySelector('.glitch-title');
+    if(title){
+      setInterval(()=> {
+        title.style.opacity = (Math.random() > 0.98) ? 0.92 : 1;
+      }, 400);
+    }
+  </script>
+</body>
+</html>
